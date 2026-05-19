@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Me</title>
+<!-- ICON -->
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    padding:40px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#012b2b,#016666);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* ABOUT ME */
+.experience-section{
+    width:90%;
+    max-width:1100px;
+    padding:50px;
+    border-radius:30px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+.experience-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.experience-title h2{
+    font-size:60px;
+    margin:0;
+    font-family:cursive;
+}
+
+.experience-title p{
+    margin-top:10px;
+    color:#dcdcdc;
+}
+
+/* CONTAINER */
+.experience-container{
+    display:flex;
+    gap:30px;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+/* LEFT CARD */
+.profile-card{
+    width:320px;
+    background: rgba(255,255,255,0.08);
+    padding:15px;
+    border-radius:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+.profile-card img{
+    width:100%;
+    border-radius:20px;
+}
+
+.profile-info{
+    margin-top:15px;
+    padding:15px;
+    border-radius:15px;
+    background: rgba(255,255,255,0.05);
+}
+
+.profile-info h3{
+    margin:0;
+    font-size:28px;
+}
+
+.profile-info p{
+    margin-top:8px;
+    font-size:14px;
+    color:#ddd;
+}
+
+/* RIGHT CARD */
+.experience-text{
+    width:500px;
+    padding:30px;
+    border-radius:25px;
+    background: rgba(255,255,255,0.08);
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    line-height:1.9;
+}
+
+.experience-text p{
+    margin-bottom:20px;
+    color:#f1f1f1;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+    body{
+        padding:20px;
+    }
+
+    .experience-section{
+        padding:30px;
+    }
+
+    .experience-title h2{
+        font-size:45px;
+    }
+
+    .experience-container{
+        flex-direction:column;
+    }
+
+    .experience-text{
+        width:100%;
+    }
+
+    .profile-card{
+        width:100%;
+        max-width:350px;
+    }
+}
+/* BACK BUTTON */
+.back-btn{
+    position:absolute;
+    top:30px;
+    left:30px;
+    padding:12px 22px;
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    color:white;
+    text-decoration:none;
+    border-radius:15px;
+    font-size:16px;
+    transition:0.4s;
+    z-index:100;
+}
+
+.back-btn:hover{
+    background:#0f5c5c;
+    transform:translateY(-3px);
+}
+/* BODY FLEX */
+.body-layout{
+    display:flex;
+    background:#083b3b;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:230px;
+    min-height:100vh;
+    background:#052d2d;
+    padding:20px;
+    position:fixed;
+    left:0;
+    top:0;
+}
+
+.profile{
+    text-align:center;
+}
+
+.profile img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:10px;
+}
+
+.profile h2{
+    font-size:18px;
+    color:white;
+}
+
+.sidebar nav{
+    margin-top:40px;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+.sidebar nav a{
+    color:white;
+    text-decoration:none;
+    transition:0.35s;
+    font-size:16px;
+    display:flex;
+    align-items:center;
+    padding:10px 14px;
+    border-radius:14px;
+}
+
+.sidebar nav a:hover{
+    background:rgba(255,255,255,0.08);
+    color:#67e8f9;
+    transform:translateX(6px);
+}
+
+.sidebar nav a i{
+    margin-right:12px;
+    font-size:18px;
+}
+
+.socials{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-top:40px;
+}
+
+.socials a{
+    width:45px;
+    height:45px;
+    background:rgba(255,255,255,0.08);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:22px;
+    transition:0.4s;
+    text-decoration:none;
+}
+
+.socials a:hover{
+    background:#0f5c5c;
+    color:#67e8f9;
+    transform:translateY(-5px) scale(1.08);
+    box-shadow:0 0 18px rgba(103,232,249,0.6);
+}
+
+/* CONTENT GESER */
+.experience-section{
+    margin-left:260px;
+}
+/* BACK BUTTON */
+.back-btn{
+    position:absolute;
+    top:30px;
+    left:30px;
+    padding:12px 22px;
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.2);
+    backdrop-filter:blur(10px);
+    color:white;
+    text-decoration:none;
+    border-radius:15px;
+    font-size:16px;
+    transition:0.4s;
+    z-index:100;
+}
+
+.back-btn:hover{
+    background:#0f5c5c;
+    transform:translateY(-3px);
+}
+
+#expe{
+    width:100%;
+    margin-left:250px;
+    padding:30px;
+}
+</style>
+</head>
+
+<body class="body-layout">
+    <!-- SIDEBAR -->
+<aside class="sidebar">
+
+  <div class="profile">
+    <img src="k1.png">
+
+    <h2>I'm a Student</h2>
+  </div>
+
+  <nav>
+
+    <a href="index.html#home">
+      <i class="fa-solid fa-house"></i> Home
+    </a>
+
+    <a href="index.html#about">
+      <i class="fa-solid fa-user"></i> About Me
+    </a>
+
+    <a href="index.html#skill">
+      <i class="fa-solid fa-code"></i> Skill
+    </a>
+
+    <a href="index.html#portfolio">
+      <i class="fa-solid fa-briefcase"></i> Portfolio
+    </a>
+
+    <a href="index.html#contact">
+      <i class="fa-solid fa-envelope"></i> Contact Me
+    </a>
+
+  </nav>
+
+  <!-- SOCIAL -->
+<div class="socials">
+
+  <a href="https://www.instagram.com/nadiiyaaja?igsh=NzhqZGM2aDJjY3Zk"
+  target="_blank">
+    <i class='bx bxl-instagram'></i>
+  </a>
+
+  <a href="https://www.tiktok.com/@ndya564?_r=1&_t=ZS-96MDRb90EVg"
+  target="_blank">
+    <i class='bx bxl-tiktok'></i>
+  </a>
+
+</div>
+
+
+</aside>
+
+<!-- ABOUT ME -->
+<section class="experience-section">
+
+    <div class="experience-title">
+        <h2>About Me</h2>
+        <p>My journey in learning programming and web development.</p>
+    </div>
+
+    <div class="experience-container">
+
+        <!-- LEFT -->
+        <div class="profile-card">
+
+            <img src="k1.png" alt="Nadiya">
+
+            <div class="profile-info">
+                <h3>Nadiya Dwi Wijaya</h3>
+                <p>"Every line of code is a step toward my future."</p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="experience-text">
+
+            <p>
+                Hello, my name is <b>Nadiya Dwi Wijaya</b>. I am a 10th-grade student majoring in
+                <b>Software Engineering (RPL)</b> at <b>SMKN Tengaran</b>.
+                I have a strong interest in technology, especially in website design and development.
+            </p>
+
+            <p>
+                I enjoy learning new things about coding, UI/UX design, and how to create websites
+                that are attractive, modern, and easy to use.
+            </p>
+
+            <p>
+                I chose the Software Engineering major because I want to understand the world of
+                programming more deeply and develop my skills in information technology.
+            </p>
+
+            <p>
+                For me, technology is not only about writing code, but also about creating useful
+                and creative solutions. During my studies in RPL, I started learning various
+                programming languages, interface design, and the process of building websites
+                from scratch until they can be used properly.
+            </p>
+
+            <p>
+                I am a detail-oriented, responsible person, and I can work well in a team.
+                I also enjoy exploring new ideas to improve my creativity and abilities in
+                creating digital projects.
+            </p>
+
+            <p>
+                In the future, I hope to continue developing my skills in web development
+                and design so I can create more innovative and professional works.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
